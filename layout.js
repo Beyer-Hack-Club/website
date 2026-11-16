@@ -53,6 +53,7 @@ function headerHTML() {
 	          <ul>
 	            <li><a href="/">Home</a></li>
 	            <li><a href="/meeting-logs">Meeting Logs</a></li>
+	            <li><a href="/photos">Photos</a></li>	            
 	            <li><a href="/workshops">Workshops</a></li>
               <li><a href="https://donate.beyerhack.club">Donate</a></li>
 	            <li>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Beyer Hack Club</title>
+
+    <meta content="Website for Beyer's Hack Club!" name="description" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="https://s3.beyerhack.club/logos/raster/favicon.ico" rel="icon" type="image/x-icon" />
+
+    <!-- CSS: -->
+    <link href="./style.css" rel="stylesheet" />
+
+    <!-- JavaScript: -->
+    <script src="./layout.js"></script>
+
+    <script>
+        // Template generated with petrapixel's layout generator.
+        console.log("%cTemplate generated with petrapixel's layout generator: https://petrapixel.neocities.org/coding/layout-generator", "font-size: 14pt; color: #922a45; background: #ffd3ef");
+    </script>
+</head>
+<body>
+<a href="#content" id="skip-to-content-link">Skip to content</a>
+
+<div class="layout">
+
+    <!-- =============================================== -->
+    <!-- Header (and Sidebars) will be loaded per JavaScript! -->
+    <!-- =============================================== -->
+
+
+    <main id="content"> <!-- Do NOT remove the ID here -->
+        <h1>Meeting Photos</h1>
+        <noscript>Please enable JavaScript to view this website!</noscript>
+
+
+    </main>
+
+    <!-- =============================================== -->
+    <!-- Footer will be loaded per JavaScript -->
+    <!-- =============================================== -->
+
+
+    <!-- Closing .layout: -->
+</div>
+
+
+
+    <script>
+        async function loadImages(){
+            const response = await fetch("https://api.beyerhack.club/files/meeting-photos")
+            const data = await response.json();
+            for (let i = 0; i < data.length; i++) {
+                let link = data[i]
+                console.log(link)
+                document.getElementById("content").
+                    innerHTML += `<img src="${link}" width="250" style="padding: 5px" alt="Meeting Photo"/>`;
+
+            }
+            console.log(data)
+
+        }
+        loadImages()
+    </script>
+</body>
+</html>
