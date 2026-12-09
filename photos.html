@@ -56,7 +56,6 @@
             const data = await response.json();
             for (let i = 0; i < data.length; i++) {
                 let link = (data[i]) + "?website-photo"
-                console.log(link)
                 document.getElementById("content").
                     innerHTML += `<img src="${link}" width="250" style="padding: 5px" alt="Meeting Photo"/>`;
 
