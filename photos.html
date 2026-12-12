@@ -65,10 +65,10 @@
                     end = true;
                     continue;
                 }
-                let link = (data[i]) + "?website-photo"
+                let link = (data[i])
 
                 document.getElementById("content").
-                    innerHTML += `<img src="${link}" width="250" style="padding: 5px" alt="Meeting Photo"/>`;
+                    innerHTML += `<a href="${link}"><img src="${link}?website-photo" width="250" style="padding: 5px" alt="Meeting Photo" title="Click to open full image"/></a>`;
             }
             if(page > 1 && !end)
             {
