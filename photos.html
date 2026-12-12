@@ -52,13 +52,37 @@
 
     <script>
         async function loadImages(){
-            const response = await fetch("https://api.beyerhack.club/files/meeting-photos")
+            const urlParams = new URLSearchParams(window.location.search);
+            let page = (urlParams.get("page") ?? 1);
+            if(page < 1){page = 1;}
+
+            const response = await fetch("https://api.beyerhack.club/files/meeting-photos?size=9&page="+ page)
             const data = await response.json();
+            let end = false;
             for (let i = 0; i < data.length; i++) {
+                if((data[i]) == null)
+                {
+                    end = true;
+                    continue;
+                }
                 let link = (data[i]) + "?website-photo"
+
                 document.getElementById("content").
                     innerHTML += `<img src="${link}" width="250" style="padding: 5px" alt="Meeting Photo"/>`;
-
+            }
+            if(page > 1 && !end)
+            {
+                document.getElementById("content").
+                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${page - 1}"><- Previous page</a> | <a href="?page=${(page * 1) + 1}">Next Page -> </a></div>`;
+            }
+            if(page <= 1 && !end){
+                document.getElementById("content").
+                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${(page * 1) + 1}">Next Page -> </a></div>`;
+            }
+            if(end)
+            {
+                document.getElementById("content").
+                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${page - 1}"><- Previous page</a></div>`;
             }
 
         }
