@@ -22,6 +22,17 @@
         // Template generated with petrapixel's layout generator.
         console.log("%cTemplate generated with petrapixel's layout generator: https://petrapixel.neocities.org/coding/layout-generator", "font-size: 14pt; color: #922a45; background: #ffd3ef");
     </script>
+    <style>
+        #content{
+            img{
+                border-radius: 10px;
+            }
+            img:hover{
+                width: 275px;
+            }
+        }
+
+    </style>
 </head>
 <body>
 <a href="#content" id="skip-to-content-link">Skip to content</a>
@@ -34,10 +45,8 @@
 
 
     <main id="content"> <!-- Do NOT remove the ID here -->
-        <h1>Meeting Photos</h1>
+        <h1 style="text-align: left">Meeting Photos</h1>
         <noscript>Please enable JavaScript to view this website!</noscript>
-
-
     </main>
 
     <!-- =============================================== -->
@@ -52,11 +61,17 @@
 
     <script>
         async function loadImages(){
+            console.log(window.innerWidth);
+            let size = 9;
+            if(window.innerWidth <= 800)
+            {
+                size = 6;
+            }
             const urlParams = new URLSearchParams(window.location.search);
             let page = (urlParams.get("page") ?? 1);
             if(page < 1){page = 1;}
 
-            const response = await fetch("https://api.beyerhack.club/files/meeting-photos?size=9&page="+ page)
+            const response = await fetch(`http://localhost:3000/files/meeting-photos?size=${size}&page=`+ page)
             const data = await response.json();
             let end = false;
             for (let i = 0; i < data.length; i++) {
@@ -73,16 +88,16 @@
             if(page > 1 && !end)
             {
                 document.getElementById("content").
-                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${page - 1}"><- Previous page</a> | <a href="?page=${(page * 1) + 1}">Next Page -> </a></div>`;
+                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${page - 1}"><- Previous page</a> | <a href="?page=${(page * 1) + 1}">Next Page -> </a></div></div>`;
             }
             if(page <= 1 && !end){
                 document.getElementById("content").
-                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${(page * 1) + 1}">Next Page -> </a></div>`;
+                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${(page * 1) + 1}">Next Page -> </a></div></div>`;
             }
             if(end)
             {
                 document.getElementById("content").
-                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${page - 1}"><- Previous page</a></div>`;
+                    innerHTML += `<div style="text-align: center;"><br><a href="?page=${page - 1}"><- Previous page</a></div></div>`;
             }
 
         }
